@@ -58,3 +58,14 @@ def test_custom_limit(calculator):
     result = calculator([35, 90, 15, 60, 120], 30)
 
     assert result["compliance_rate"] == pytest.approx(0.2)
+
+
+@pytest.mark.parametrize(
+    "calculator", [calculate_sla, calculate_sla_numpy], ids=["python", "numpy"]
+)
+def test_sla_boundary(calculator):
+    result = calculator([59, 60, 61])
+
+    assert result["total"] == 3
+    assert result["compliant"] == 2
+    assert result["non_compliant"] == 1
