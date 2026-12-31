@@ -68,4 +68,4 @@ def test_sla_boundary(calculator):
 
     assert result["total"] == 3
     assert result["compliant"] == 2
-    assert result["non_compliant"] == 2
+    assert result["non_compliant"] == 1
