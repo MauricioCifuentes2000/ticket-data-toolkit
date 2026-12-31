@@ -1,5 +1,7 @@
 # Ticket Data Toolkit
 
+[![Continuous Integration](https://github.com/MauricioCifuentes2000/ticket-data-toolkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MauricioCifuentes2000/ticket-data-toolkit/actions/workflows/ci.yml)
+
 ## Project Overview
 
 Ticket Data Toolkit is a Python-based tool designed to calculate Service Level Agreement (SLA) compliance for IT service desk tickets and evaluate the computational performance of different implementations.
@@ -39,9 +41,9 @@ It accepts Python lists and NumPy arrays through `np.asarray()`, reducing unnece
 
 ### 3. Automated Testing
 
-Both implementations are evaluated using six unit test scenarios, covering normal cases, empty inputs, SLA boundaries and configurable thresholds.
+Both implementations are evaluated using seven unit test scenarios, covering normal cases, empty inputs, SLA boundaries and configurable thresholds.
 
-Pytest parametrization enables the same test cases to be executed against both implementations, resulting in 12 automated tests.
+Pytest parametrization enables the same test cases to be executed against both implementations, resulting in 14 automated tests.
 
 ### 4. Performance Benchmark
 
@@ -113,6 +115,30 @@ Run the performance benchmark:
 Execute the automated unit tests:
 
 `uv run python -m pytest -v`
+
+## Continuos Integration
+
+The project uses GitHub Actions to implement a Continuous Integration (CI) workflow, defined in .github/workflows/ci.yml.
+
+The workflow is triggered by pushes to the main branch and pull requests targeting main.
+
+The quality-checks job runs on an Ubuntu runner and performs the following steps:
+
+Checks out the repository.
+
+Installs uv and configures the Python environment.
+
+Installs project dependencies using uv sync --locked to ensure dependency reproducibility.
+
+Executes automated unit tests using pytest.
+
+Performs static code analysis using Ruff.
+
+Verifies code formatting without modifying the source files.
+
+A branch protection ruleset is configured to require pull requests and successful status checks before merging changes into main.
+
+This establishes an automated quality gate that helps prevent changes that fail the configured checks from being integrated into the main branch.
 
 ## Conclusions
 
